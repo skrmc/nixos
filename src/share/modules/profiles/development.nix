@@ -13,8 +13,10 @@ in
 
   config = lib.mkIf cfg.enable {
     home-manager.users.${user}.home.packages = with pkgs; [
+      gcc
       gdb
       gitui
+      gnumake
       go
       rust-analyzer-nightly
       sqlc
