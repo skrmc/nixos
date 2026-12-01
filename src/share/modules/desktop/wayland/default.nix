@@ -6,28 +6,32 @@
   ...
 }:
 let
-  cfg = config.desktop;
+  cfg = config.profiles.desktop;
+
+  niri = pkgs.niri.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      ../patches/niri/floating-on-top.patch
+      ../patches/niri/focus-column-tiling.patch
+      ../patches/niri/scanout-notify.patch
+    ];
+    doCheck = false;
+  });
+
+  # Copy the config into the store and validate it at build time.
+  niriConfig = pkgs.runCommand "niri-config" { } ''
+    cp -r ${../config/niri} $out
+    ${lib.getExe niri} validate -c $out/config.kdl
+  '';
 in
 {
-  config = lib.mkIf (cfg == "wayland") {
-    environment.sessionVariables = {
-      NIXOS_OZONE_WL = "1";
-      TERMINAL = "foot";
-    };
+  config = lib.mkIf (cfg.type == "wayland") {
+    profiles.desktop.terminal = lib.mkDefault "foot";
 
-    programs = {
-      niri = {
-        enable = true;
-        package = pkgs.niri.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [
-            ../patches/niri/floating-on-top.patch
-            ../patches/niri/focus-column-tiling.patch
-            ../patches/niri/scanout-notify.patch
-          ];
-          doCheck = false;
-        });
-      };
-      nautilus-open-any-terminal.terminal = "foot";
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+    programs.niri = {
+      enable = true;
+      package = niri;
     };
 
     home-manager.users.${user} = {
@@ -110,7 +114,7 @@ in
       xdg.configFile.niri = {
         force = true;
         recursive = true;
-        source = ../config/niri;
+        source = niriConfig;
       };
     };
   };

@@ -6,10 +6,12 @@
   ...
 }:
 let
-  cfg = config.desktop;
+  cfg = config.profiles.desktop;
 in
 {
-  config = lib.mkIf (cfg == "xserver") {
+  config = lib.mkIf (cfg.type == "xserver") {
+    profiles.desktop.terminal = lib.mkDefault "alacritty";
+
     services.xserver = {
       enable = true;
       displayManager.startx = {
@@ -18,10 +20,6 @@ in
       };
       windowManager.i3.enable = true;
     };
-
-    environment.sessionVariables.TERMINAL = "alacritty";
-
-    programs.nautilus-open-any-terminal.terminal = "alacritty";
 
     xdg.portal = {
       enable = true;
@@ -44,15 +42,15 @@ in
           enable = true;
           config = {
             modifier = "Mod4";
-            terminal = "alacritty";
+            inherit (cfg) terminal;
             menu = "dmenu_run -i";
             keybindings = lib.mkOptionDefault {
               "Mod4+space" = null;
-              "Mod4+v" = "exec --no-startup-id ${pkgs.clipmenu}/bin/clipmenu -i";
+              "Mod4+v" = "exec --no-startup-id ${lib.getExe' pkgs.clipmenu "clipmenu"} -i";
             };
             window.titlebar = false;
             floating.titlebar = false;
-            bars = [ { statusCommand = "${pkgs.i3status}/bin/i3status"; } ];
+            bars = [ { statusCommand = lib.getExe pkgs.i3status; } ];
             defaultWorkspace = "workspace number 1";
           };
         };
@@ -60,7 +58,7 @@ in
 
       services.clipmenu = {
         enable = true;
-        launcher = "${pkgs.dmenu}/bin/dmenu";
+        launcher = lib.getExe' pkgs.dmenu "dmenu";
       };
 
       stylix.targets = {

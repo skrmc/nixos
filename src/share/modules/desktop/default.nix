@@ -6,7 +6,7 @@
   ...
 }:
 let
-  cfg = config.desktop;
+  cfg = config.profiles.desktop;
 in
 {
   imports = [
@@ -15,27 +15,37 @@ in
     ./i18n.nix
   ];
 
-  options.desktop = lib.mkOption {
-    type = lib.types.nullOr (
-      lib.types.enum [
-        "xserver"
-        "wayland"
-      ]
-    );
-    default = null;
-    description = "Desktop session type to configure.";
+  options.profiles.desktop = {
+    type = lib.mkOption {
+      type = lib.types.nullOr (
+        lib.types.enum [
+          "xserver"
+          "wayland"
+        ]
+      );
+      default = null;
+      description = "Desktop session type to configure.";
+    };
+
+    terminal = lib.mkOption {
+      type = lib.types.str;
+      description = "Default terminal emulator; each session type sets its own default.";
+    };
   };
 
-  config = lib.mkIf (cfg != null) {
+  config = lib.mkIf (cfg.type != null) {
+    environment.sessionVariables.TERMINAL = cfg.terminal;
+
     security = {
       rtkit.enable = true;
       soteria.enable = true;
     };
 
-    hardware.bluetooth.enable = true;
+    # Hosts without Bluetooth hardware (e.g. VMs) can turn this off.
+    hardware.bluetooth.enable = lib.mkDefault true;
 
     services = {
-      blueman.enable = true;
+      blueman.enable = config.hardware.bluetooth.enable;
       flatpak.enable = true;
       gvfs.enable = true;
       pipewire = {
@@ -52,16 +62,9 @@ in
         binfmt = true;
       };
       localsend.enable = true;
-      nautilus-open-any-terminal.enable = true;
-      obs-studio = {
+      nautilus-open-any-terminal = {
         enable = true;
-        enableVirtualCamera = true;
-        plugins = with pkgs.obs-studio-plugins; [
-          wlrobs
-          obs-vaapi
-          obs-pipewire-audio-capture
-          obs-source-record
-        ];
+        inherit (cfg) terminal;
       };
     };
 

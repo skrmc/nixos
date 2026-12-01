@@ -2,9 +2,10 @@ My NixOS configuration flake.
 
 Layout:
 
-  flake.nix      flake inputs, outputs, checks, etc.
-  src/hosts/     per-machine NixOS configurations
-  src/share/     shared modules used by multiple hosts
+  flake.nix           flake inputs, outputs and checks
+  src/hosts/          one host per directory, discovered automatically
+  src/share/core/     modules imported by every host
+  src/share/modules/  optional features selected via profiles.*
 
 Usage:
 

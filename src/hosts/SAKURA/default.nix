@@ -1,18 +1,8 @@
-{
-  lib,
-  pkgs,
-  user,
-  ...
-}:
+{ lib, pkgs, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
-  networking.hostName = "SAKURA";
   system.stateVersion = "25.11";
-  home-manager.users = {
-    ${user}.home.stateVersion = "26.05";
-    root.home.stateVersion = "26.05";
-  };
 
   profiles = {
     personal.enable = true;
@@ -20,17 +10,25 @@
     container.enable = true;
     virtualization.enable = true;
     android.enable = true;
-    laptop.enable = true;
     nvidia.enable = true;
-    secureBoot.lanzaboote = {
+    obs.enable = true;
+    desktop.type = "wayland";
+    laptop = {
       enable = true;
-      autoGenerateKeys = true;
-      autoEnrollKeys = true;
+      # IdeaPad conservation mode: STOP=1 turns it on; START is not supported.
+      chargeThreshold = {
+        start = null;
+        stop = 1;
+      };
     };
   };
-  desktop = "wayland";
 
-  services.tlp.settings.STOP_CHARGE_THRESH_BAT0 = lib.mkForce 1;
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+    autoGenerateKeys.enable = true;
+    autoEnrollKeys.enable = true;
+  };
 
   programs = {
     obs-studio.package = pkgs.obs-studio.override { cudaSupport = true; };
@@ -43,7 +41,7 @@
     before = [ "iwd.service" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.util-linux}/bin/rfkill unblock all";
+      ExecStart = "${lib.getExe' pkgs.util-linux "rfkill"} unblock all";
     };
   };
 }

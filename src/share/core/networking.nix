@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   services = {
     resolved = {
@@ -11,7 +12,6 @@
   };
 
   networking = {
-    useDHCP = true;
     useNetworkd = true;
     firewall = {
       enable = true;
@@ -27,4 +27,6 @@
       anyInterface = true;
     };
   };
+
+  environment.systemPackages = [ pkgs.iw ];
 }

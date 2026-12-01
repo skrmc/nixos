@@ -51,6 +51,7 @@
       home-manager,
       stylix,
       nix-index-database,
+      lanzaboote,
       treefmt-nix,
       ...
     }:
@@ -61,17 +62,15 @@
         "x86_64-linux"
         "aarch64-linux"
       ];
-      hosts = [
-        "SAKURA"
-        "SAKUYA"
-        "KAGURA"
-        "HARUKA"
-      ];
+      # Every directory under src/hosts/ is a host.
+      hosts = lib.attrNames (
+        lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./src/hosts)
+      );
       user = "anon";
 
       eachSystem = lib.genAttrs systems;
       treefmtEval = eachSystem (
-        system: treefmt-nix.lib.evalModule (import nixpkgs { inherit system; }) ./treefmt.nix
+        system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix
       );
       mkSystem =
         host:
@@ -84,6 +83,7 @@
             home-manager.nixosModules.home-manager
             stylix.nixosModules.stylix
             nix-index-database.nixosModules.nix-index
+            lanzaboote.nixosModules.lanzaboote
             ./src/hosts/${host}
             ./src/share
           ];

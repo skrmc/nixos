@@ -6,10 +6,10 @@
   ...
 }:
 let
-  cfg = config.desktop;
+  cfg = config.profiles.desktop;
 in
 {
-  config = lib.mkIf (cfg != null) {
+  config = lib.mkIf (cfg.type != null) {
     home-manager.users.${user} = {
       stylix.targets.fcitx5.enable = true;
 
@@ -17,13 +17,12 @@ in
         enable = true;
         type = "fcitx5";
         fcitx5 = {
-          waylandFrontend = cfg == "wayland";
+          waylandFrontend = cfg.type == "wayland";
           addons = with pkgs; [
             qt6Packages.fcitx5-chinese-addons
             fcitx5-pinyin-moegirl
             fcitx5-pinyin-zhwiki
           ];
-          # ignoreUserConfig = true;
           settings = {
             addons = {
               pinyin.globalSection = {
@@ -52,10 +51,7 @@ in
       };
     };
 
-    fonts.packages = with pkgs; [
-      lxgw-wenkai
-      noto-fonts-cjk-sans
-      noto-fonts-cjk-serif
-    ];
+    # Noto CJK sans/serif already come from fonts.enableDefaultPackages.
+    fonts.packages = [ pkgs.lxgw-wenkai ];
   };
 }

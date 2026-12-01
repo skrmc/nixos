@@ -18,11 +18,11 @@ in
       gitui
       gnumake
       go
-      rust-analyzer-nightly
       sqlc
       (fenix.complete.withComponents [
         "cargo"
         "clippy"
+        "rust-analyzer"
         "rust-src"
         "rustc"
         "rustfmt"

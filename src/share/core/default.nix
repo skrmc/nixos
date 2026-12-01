@@ -1,11 +1,14 @@
 {
   imports = [
+    ./boot.nix
     ./filesystems.nix
-    ./nixpkgs.nix
-    ./users.nix
-    ./persist.nix
-    ./theme.nix
-    ./system.nix
     ./home-manager.nix
+    ./networking.nix
+    ./nix.nix
+    ./packages.nix
+    ./persist.nix
+    ./system.nix
+    ./theme.nix
+    ./users.nix
   ];
 }

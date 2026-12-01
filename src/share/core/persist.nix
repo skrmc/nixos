@@ -9,7 +9,6 @@ let
 in
 {
   boot.initrd = {
-    supportedFilesystems = [ "btrfs" ];
     systemd = {
       initrdBin = [ pkgs.findutils ];
       services.rollback-root = {
@@ -61,11 +60,7 @@ in
   environment.persistence."/persist" = {
     hideMounts = true;
 
-    files = [
-      "/etc/machine-id"
-      "/etc/ssh/ssh_host_ed25519_key"
-      "/etc/ssh/ssh_host_rsa_key"
-    ];
+    files = [ "/etc/machine-id" ];
 
     directories = [
       "/root"
@@ -74,9 +69,25 @@ in
     ];
   };
 
-  services.btrfs.autoScrub = {
-    enable = true;
-    interval = "weekly";
-    fileSystems = [ "/" ];
+  services = {
+    # Read host keys straight from /persist instead of bind-mounting single files,
+    # so sshd never races the mount and generates fresh keys.
+    openssh.hostKeys = [
+      {
+        type = "ed25519";
+        path = "/persist/etc/ssh/ssh_host_ed25519_key";
+      }
+      {
+        type = "rsa";
+        bits = 4096;
+        path = "/persist/etc/ssh/ssh_host_rsa_key";
+      }
+    ];
+
+    btrfs.autoScrub = {
+      enable = true;
+      interval = "weekly";
+      fileSystems = [ "/" ];
+    };
   };
 }

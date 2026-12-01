@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.profiles.nvidia;
-  hasDesktop = config.desktop != null;
+  hasDesktop = config.profiles.desktop.type != null;
 in
 {
   options.profiles.nvidia.enable = lib.mkEnableOption "NVIDIA GPU support";

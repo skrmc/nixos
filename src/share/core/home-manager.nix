@@ -1,18 +1,22 @@
-{ pkgs, user, ... }:
+{
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 {
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
     sharedModules = [
       {
-        stylix = {
-          autoEnable = false;
-          targets = {
-            btop.enable = true;
-            # fish.enable = true;
-            helix.enable = true;
-            yazi.enable = true;
-          };
+        home.stateVersion = lib.mkDefault "26.05";
+
+        # stylix.autoEnable is inherited from the NixOS-level setting.
+        stylix.targets = {
+          btop.enable = true;
+          helix.enable = true;
+          yazi.enable = true;
         };
 
         home.sessionVariables = {
@@ -24,8 +28,6 @@
           helix = {
             enable = true;
             settings = {
-              # editor.true-color = true;
-              # editor.cursor-shape.insert = "bar";
               editor.lsp.display-inlay-hints = true;
               editor.clipboard-provider = "termcode";
             };
@@ -44,17 +46,12 @@
               cln = "nh clean all";
             };
           };
+          # Shell integrations are on by default (home.shell.enableShellIntegration).
           direnv = {
             enable = true;
-            enableBashIntegration = true;
-            enableFishIntegration = true;
             nix-direnv.enable = true;
           };
-          zoxide = {
-            enable = true;
-            enableBashIntegration = true;
-            enableFishIntegration = true;
-          };
+          zoxide.enable = true;
           git = {
             enable = true;
             settings = {
@@ -79,27 +76,28 @@
           yazi = {
             enable = true;
             shellWrapperName = "y";
-            enableBashIntegration = true;
-            enableFishIntegration = true;
           };
         };
       }
     ];
 
-    users.${user} = {
-      home.packages = with pkgs; [
-        aria2
-        ffmpeg
-        gh
-        imagemagick
-        nixfmt
-        poppler-utils
-        rclone
-      ];
+    users = {
+      root = { };
+      ${user} = {
+        home.packages = with pkgs; [
+          aria2
+          ffmpeg
+          gh
+          imagemagick
+          nixfmt
+          poppler-utils
+          rclone
+        ];
 
-      programs.git.settings.user = {
-        name = "Yejia Zhang";
-        email = "Yejia995@gmail.com";
+        programs.git.settings.user = {
+          name = "Yejia Zhang";
+          email = "Yejia995@gmail.com";
+        };
       };
     };
   };

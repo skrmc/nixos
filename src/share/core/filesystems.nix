@@ -1,52 +1,26 @@
 let
-  fsefi = "/dev/disk/by-label/EFI";
-  fslinux = "/dev/disk/by-label/Linux";
+  btrfsDevice = "/dev/disk/by-label/Linux";
+  subvol = name: {
+    device = btrfsDevice;
+    fsType = "btrfs";
+    options = [
+      "subvol=${name}"
+      "compress=zstd"
+      "noatime"
+    ];
+  };
 in
 {
   fileSystems = {
-    "/" = {
-      device = fslinux;
-      fsType = "btrfs";
-      options = [
-        "subvol=root"
-        "compress=zstd"
-        "noatime"
-      ];
-    };
-
-    "/nix" = {
-      device = fslinux;
-      fsType = "btrfs";
-      options = [
-        "subvol=nix"
-        "compress=zstd"
-        "noatime"
-      ];
-    };
-
-    "/persist" = {
-      device = fslinux;
-      fsType = "btrfs";
+    "/" = subvol "root";
+    "/nix" = subvol "nix";
+    "/home" = subvol "home";
+    "/persist" = subvol "persist" // {
       neededForBoot = true;
-      options = [
-        "subvol=persist"
-        "compress=zstd"
-        "noatime"
-      ];
-    };
-
-    "/home" = {
-      device = fslinux;
-      fsType = "btrfs";
-      options = [
-        "subvol=home"
-        "compress=zstd"
-        "noatime"
-      ];
     };
 
     "/boot" = {
-      device = fsefi;
+      device = "/dev/disk/by-label/EFI";
       fsType = "vfat";
       options = [ "umask=0077" ];
     };

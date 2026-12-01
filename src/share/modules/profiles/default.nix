@@ -5,9 +5,8 @@
     ./development.nix
     ./laptop.nix
     ./nvidia.nix
+    ./obs.nix
     ./personal.nix
-    ./secure-boot.nix
-    ./sunshine.nix
     ./virtualization.nix
   ];
 }

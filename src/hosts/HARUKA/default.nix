@@ -1,34 +1,39 @@
-{ pkgs, user, ... }:
+{
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 let
   dpi = 168;
 in
 {
   imports = [ ./hardware-configuration.nix ];
 
-  networking.hostName = "HARUKA";
   system.stateVersion = "25.11";
-  home-manager.users = {
-    ${user} = {
-      home.stateVersion = "26.05";
-      xresources.properties."Xft.dpi" = dpi;
-      xsession.windowManager.i3.config.startup = [
-        {
-          command = "${pkgs.procps}/bin/pgrep -u ${user} -x spice-vdagent >/dev/null || ${pkgs.spice-vdagent}/bin/spice-vdagent";
-          notification = false;
-        }
-      ];
-    };
-    root.home.stateVersion = "26.05";
-  };
 
   profiles = {
     personal.enable = true;
     development.enable = true;
     container.enable = true;
+    desktop.type = "xserver";
   };
-  desktop = "xserver";
 
-  hardware.graphics.enable = true;
+  home-manager.users.${user} = {
+    xresources.properties."Xft.dpi" = dpi;
+    xsession.windowManager.i3.config.startup = [
+      {
+        command = "${lib.getExe' pkgs.procps "pgrep"} -u ${user} -x spice-vdagent >/dev/null || ${lib.getExe' pkgs.spice-vdagent "spice-vdagent"}";
+        notification = false;
+      }
+    ];
+  };
+
+  # VM: no Bluetooth hardware.
+  hardware = {
+    graphics.enable = true;
+    bluetooth.enable = false;
+  };
 
   services = {
     spice-vdagentd.enable = true;
