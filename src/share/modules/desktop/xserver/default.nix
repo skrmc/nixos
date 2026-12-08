@@ -56,6 +56,8 @@ in
         };
       };
 
+      xdg.configFile."xdg-terminals.list".text = "Alacritty.desktop\n";
+
       services.clipmenu = {
         enable = true;
         launcher = lib.getExe' pkgs.dmenu "dmenu";

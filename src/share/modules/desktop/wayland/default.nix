@@ -32,6 +32,12 @@ in
     programs.niri = {
       enable = true;
       package = niri;
+      useNautilus = false;
+    };
+
+    xdg.portal = {
+      extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+      config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce "termfilechooser";
     };
 
     home-manager.users.${user} = {
@@ -111,10 +117,21 @@ in
         };
       };
 
-      xdg.configFile.niri = {
-        force = true;
-        recursive = true;
-        source = niriConfig;
+      xdg.configFile = {
+        niri = {
+          force = true;
+          recursive = true;
+          source = niriConfig;
+        };
+        "xdg-terminals.list".text = "foot.desktop\n";
+        "xdg-desktop-portal-termfilechooser/config".text = ''
+          [filechooser]
+          cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+          default_dir=$HOME
+          env=TERMCMD=foot --app-id=filechooser
+          open_mode=suggested
+          save_mode=last
+        '';
       };
     };
   };

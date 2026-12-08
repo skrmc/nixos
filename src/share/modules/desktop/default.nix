@@ -62,10 +62,6 @@ in
         binfmt = true;
       };
       localsend.enable = true;
-      nautilus-open-any-terminal = {
-        enable = true;
-        inherit (cfg) terminal;
-      };
     };
 
     home-manager.users.${user} = {
@@ -73,12 +69,11 @@ in
         brightnessctl
         playerctl
         xdg-utils
+        xdg-terminal-exec
 
-        nautilus
         pavucontrol
 
         google-chrome
-        obsidian
         vscode
       ];
 

@@ -8,7 +8,7 @@ binds {
     Mod+Return { spawn-sh "$TERMINAL"; }
     Mod+T      { spawn-sh "$TERMINAL"; }
     Mod+D      { spawn "fuzzel"; }
-    Mod+E      { spawn "nautilus"; }
+    Mod+E      { spawn "foot" "fish" "-C" "y"; }
     Mod+V      { spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"; }
 
     Mod+P repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }

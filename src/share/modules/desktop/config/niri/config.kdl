@@ -6,7 +6,7 @@ include "layout.kdl"
 // - foot (terminal emulator)
 // - fuzzel (application launcher)
 // - swaybg (wallpaper setter)
-// - nautilus (file manager)
+// - yazi (file manager)
 
 hotkey-overlay { skip-at-startup; }
 prefer-no-csd
@@ -78,6 +78,12 @@ animations {
 //     open-floating true
 //     open-focused true
 // }
+
+window-rule {
+    match app-id="^filechooser$"
+    open-floating true
+    open-focused true
+}
 
 window-rule {
     draw-border-with-background false
