@@ -327,11 +327,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797326124,
-        "narHash": "sha256-NxEnoBXr9i4bG2bhOWqos6JgHempXMm1pMg8gT6eQFw=",
+        "lastModified": 1797337718,
+        "narHash": "sha256-DuxuO9iVs9h/e93t5/xZZthUGMogsbVZ7Gzwo6DqyoI=",
         "owner": "skrmc",
         "repo": "pipa-nixos",
-        "rev": "5a568fa36271aa59e7e8a6e612f4e1f42fb07418",
+        "rev": "a6e09ec2ce1a42461d1c5db2eb804b95e92cefe1",
         "type": "github"
       },
       "original": {

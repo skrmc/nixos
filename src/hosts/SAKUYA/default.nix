@@ -4,9 +4,9 @@
   system.stateVersion = "25.11";
 
   profiles = {
-    personal.enable = true;
-    container.enable = true;
+    access.enable = true;
     nvidia.enable = true;
+    dev.containers = true;
   };
 
   services.logind.settings.Login.HandleLidSwitch = "ignore";

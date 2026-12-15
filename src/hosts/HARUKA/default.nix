@@ -13,10 +13,13 @@ in
   system.stateVersion = "25.11";
 
   profiles = {
-    personal.enable = true;
-    development.enable = true;
-    container.enable = true;
+    access.enable = true;
     desktop.type = "xserver";
+
+    dev = {
+      enable = true;
+      containers = true;
+    };
   };
 
   home-manager.users.${user} = {

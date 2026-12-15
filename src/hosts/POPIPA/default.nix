@@ -6,8 +6,9 @@
   console.font = "latarcyrheb-sun32";
 
   profiles = {
-    personal.enable = true;
+    access.enable = true;
     desktop.type = "wayland";
+    dev.enable = true;
   };
 
   home-manager.users.${user}.xdg.configFile."niri/outputs.kdl".text = ''

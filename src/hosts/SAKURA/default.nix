@@ -5,14 +5,18 @@
   system.stateVersion = "25.11";
 
   profiles = {
-    personal.enable = true;
-    development.enable = true;
-    container.enable = true;
-    virtualization.enable = true;
-    android.enable = true;
+    access.enable = true;
+    desktop.type = "wayland";
     nvidia.enable = true;
     obs.enable = true;
-    desktop.type = "wayland";
+    virt.enable = true;
+
+    dev = {
+      enable = true;
+      android = true;
+      containers = true;
+    };
+
     laptop = {
       enable = true;
       # IdeaPad conservation mode: STOP=1 turns it on; START is not supported.

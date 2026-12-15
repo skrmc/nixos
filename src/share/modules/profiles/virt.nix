@@ -6,10 +6,10 @@
   ...
 }:
 let
-  cfg = config.profiles.virtualization;
+  cfg = config.profiles.virt;
 in
 {
-  options.profiles.virtualization.enable = lib.mkEnableOption "virtualization tools";
+  options.profiles.virt.enable = lib.mkEnableOption "virtualization tools";
 
   config = lib.mkIf cfg.enable {
     programs.virt-manager.enable = true;

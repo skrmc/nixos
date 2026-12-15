@@ -5,13 +5,16 @@
   system.stateVersion = "25.11";
 
   profiles = {
-    personal.enable = true;
-    development.enable = true;
-    container.enable = true;
-    android.enable = true;
+    access.enable = true;
+    desktop.type = "wayland";
     laptop.enable = true;
     obs.enable = true;
-    desktop.type = "wayland";
+
+    dev = {
+      enable = true;
+      android = true;
+      containers = true;
+    };
   };
 
   hardware.graphics = {
