@@ -320,6 +320,26 @@
         "type": "github"
       }
     },
+    "pipa-nixos": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797326124,
+        "narHash": "sha256-NxEnoBXr9i4bG2bhOWqos6JgHempXMm1pMg8gT6eQFw=",
+        "owner": "skrmc",
+        "repo": "pipa-nixos",
+        "rev": "5a568fa36271aa59e7e8a6e612f4e1f42fb07418",
+        "type": "github"
+      },
+      "original": {
+        "owner": "skrmc",
+        "repo": "pipa-nixos",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -350,6 +370,7 @@
         "lanzaboote": "lanzaboote",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
+        "pipa-nixos": "pipa-nixos",
         "stylix": "stylix",
         "treefmt-nix": "treefmt-nix"
       }
