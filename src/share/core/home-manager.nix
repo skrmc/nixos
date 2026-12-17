@@ -72,7 +72,6 @@
               set -g set-clipboard on
             '';
           };
-          fzf.enable = true;
           yazi = {
             enable = true;
             shellWrapperName = "y";
@@ -93,6 +92,25 @@
           poppler-utils
           rclone
         ];
+
+        programs.atuin = {
+          enable = true;
+          daemon.enable = true;
+
+          flags = [
+            "--disable-up-arrow"
+            "--bind-ai-resume"
+          ];
+
+          settings = {
+            enter_accept = false;
+
+            threads = {
+              capture = true;
+              filter_mode = "workspace";
+            };
+          };
+        };
 
         programs.git.settings.user = {
           name = "Yejia Zhang";
