@@ -8,7 +8,11 @@
   profiles = {
     access.enable = true;
     desktop.type = "wayland";
-    dev.enable = true;
+
+    dev = {
+      enable = true;
+      android = true;
+    };
   };
 
   home-manager.users.${user}.xdg.configFile."niri/outputs.kdl".text = ''
