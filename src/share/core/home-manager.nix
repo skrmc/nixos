@@ -97,16 +97,12 @@
           enable = true;
           daemon.enable = true;
 
-          flags = [
-            "--disable-up-arrow"
-            "--bind-ai-resume"
-          ];
-
           settings = {
+            bind_up_arrow = false;
             enter_accept = false;
 
             threads = {
-              capture = true;
+              enabled = true;
               filter_mode = "workspace";
             };
           };
