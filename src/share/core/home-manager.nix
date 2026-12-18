@@ -96,9 +96,9 @@
         programs.atuin = {
           enable = true;
           daemon.enable = true;
+          flags = [ "--disable-up-arrow" ];
 
           settings = {
-            bind_up_arrow = false;
             enter_accept = false;
 
             threads = {
